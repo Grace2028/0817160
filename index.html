@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>簡易交友軟體</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 480px;
+      margin: 20px auto;
+      padding: 10px;
+      background: #f7f7f7;
+    }
+    h1 {
+      text-align: center;
+      color: #e91e63;
+    }
+    form {
+      background: white;
+      padding: 15px;
+      border-radius: 8px;
+      box-shadow: 0 0 6px rgba(0,0,0,0.1);
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      box-sizing: border-box;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+    }
+    button {
+      margin-top: 15px;
+      width: 100%;
+      padding: 10px;
+      background: #e91e63;
+      border: none;
+      color: white;
+      font-size: 16px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #c7155e;
+    }
+    #profileCard {
+      background: white;
+      padding: 15px;
+      border-radius: 8px;
+      box-shadow: 0 0 6px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    #profileCard h2 {
+      margin: 5px 0;
+      color: #333;
+    }
+    #profileCard p {
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>簡易交友軟體</h1>
+
+  <!-- 使用者註冊表單 -->
+  <form id="registerForm">
+    <h2>註冊帳號</h2>
+    <label for="name">姓名</label>
+    <input type="text" id="name" required />
+
+    <label for="age">年齡</label>
+    <input type="number" id="age" min="18" max="99" required />
+
+    <label for="gender">性別</label>
+    <select id="gender" required>
+      <option value="" disabled selected>請選擇</option>
+      <option value="男">男</option>
+      <option value="女">女</option>
+      <option value="其他">其他</option>
+    </select>
+
+    <label for="intro">自我介紹</label>
+    <textarea id="intro" rows="3" placeholder="簡短介紹自己..." required></textarea>
+
+    <button type="submit">註冊並開始配對</button>
+  </form>
+
+  <!-- 配對顯示區 -->
+  <div id="matchSection" style="display:none;">
+    <h2>推薦配對</h2>
+    <div id="profileCard">
+      <h2 id="matchName"></h2>
+      <p id="matchAgeGender"></p>
+      <p id="matchIntro"></p>
+    </div>
+    <button id="nextMatchBtn">下一個配對</button>
+  </div>
+
+<script>
+  const registerForm = document.getElementById('registerForm');
+  const matchSection = document.getElementById('matchSection');
+  const matchName = document.getElementById('matchName');
+  const matchAgeGender = document.getElementById('matchAgeGender');
+  const matchIntro = document.getElementById('matchIntro');
+  const nextMatchBtn = document.getElementById('nextMatchBtn');
+
+  // 模擬其他使用者資料
+  const otherUsers = [
+    {name: "小明", age: 25, gender: "男", intro: "喜歡旅行和美食。"},
+    {name: "小花", age: 22, gender: "女", intro: "熱愛閱讀和音樂。"},
+    {name: "阿傑", age: 30, gender: "男", intro: "喜歡健身和電影。"},
+    {name: "小美", age: 27, gender: "女", intro: "愛動物和戶外活動。"},
+    {name: "小強", age: 29, gender: "男", intro: "喜歡科技和遊戲。"}
+  ];
+
+  let currentMatchIndex = 0;
+
+  function showMatch(index) {
+    const user = otherUsers[index];
+    matchName.textContent = user.name;
+    matchAgeGender.textContent = `${user.age} 歲，${user.gender}`;
+    matchIntro.textContent = user.intro;
+  }
+
+  registerForm.addEventListener('submit', e => {
+    e.preventDefault();
+
+    // 簡單抓取表單值（實務要更嚴謹檢查）
+    const name = document.getElementById('name').value.trim();
+    const age = document.getElementById('age').value;
+    const gender = document.getElementById('gender').value;
+    const intro = document.getElementById('intro').value.trim();
+
+    if (!name || !age || !gender || !intro) {
+      alert('請完整填寫所有欄位');
+      return;
+    }
+
+    alert(`歡迎加入！${name}，開始為你推薦配對。`);
+
+    registerForm.style.display = 'none';
+    matchSection.style.display = 'block';
+
+    currentMatchIndex = 0;
+    showMatch(currentMatchIndex);
+  });
+
+  nextMatchBtn.addEventListener('click', () => {
+    currentMatchIndex++;
+    if (currentMatchIndex >= otherUsers.length) {
+      currentMatchIndex = 0;
+    }
+    showMatch(currentMatchIndex);
+  });
+</script>
+
+</body>
+</html>
